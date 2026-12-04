@@ -1,6 +1,6 @@
 # Daily Steps of Faith
 
-Daily Steps of Faith is a static website for Brooke Stubbs, featuring her story, devotional book, and contact information. The repository also contains a daily five-letter word game in `play/`.
+Daily Steps of Faith is a static website for Brooke Stubbs, featuring her story, devotional book, and contact information. The repository also contains a daily five-letter word game in `play/`. The source is hosted on GitHub and the site is deployed with Cloudflare Pages.
 
 ## Project contents
 
@@ -26,24 +26,27 @@ Then open:
 
 Stop the server with `Ctrl+C`. Opening the HTML files directly with a `file://` URL is not a supported way to run the game.
 
-## Publish with GitHub Pages
+## Deploy with Cloudflare Pages
 
-This repository does not include a deployment workflow. To publish it using GitHub's branch-based Pages deployment:
+The site is a static project with no build step or deployment workflow in the repository. Cloudflare Pages can deploy it directly from GitHub:
 
-1. Push the site files to the repository's `main` branch.
-2. In the GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Choose the `main` branch and the `/(root)` folder, then save.
-5. Wait for the Pages deployment to finish. GitHub will show the published URL in the Pages settings.
+1. In the Cloudflare dashboard, open **Workers & Pages** and create or select the Pages project connected to this GitHub repository.
+2. Set the production branch to `main`. Configure it as a static site with no build command and the repository root as the output directory.
+3. Push or merge commits to `main`. Cloudflare Pages should create a production deployment; pushes to other branches can create preview deployments if enabled.
+4. Check **Workers & Pages → your project → Deployments** for the deployment status, commit, and logs.
 
-The root `index.html` is the site's entry point. The game will be available at the published site's `/play/` path. No build command or GitHub Actions workflow is required for this deployment method.
+The root `index.html` is the site's entry point, and the game is available at `/play/` on the deployed site. A local commit or branch change alone does not deploy; the commit must be pushed to GitHub.
+
+### Custom domain
+
+If the domain was purchased through Cloudflare, confirm it appears in your Cloudflare account and its DNS zone is active. In the Pages project, open **Custom domains** and follow **Set up a custom domain** to connect it. Buying a domain does not by itself attach it to the Pages project.
 
 ## Content and maintenance
 
 - The book purchase links in `index.html` currently point to `https://example.com`; replace them with the actual purchase URL before launch.
 - Update the contact details and author or book copy in `index.html` when those details change.
 - Every entry in `play/words.json` must be a five-letter word: the game rejects the whole list if any entry has a different length or is not alphabetic.
-- Keep image references and paths relative to their HTML files so they work both locally and on the repository's Pages URL.
+- Keep image references and paths relative to their HTML files so they work both locally and on the deployed domain.
 
 ## Contributing
 
