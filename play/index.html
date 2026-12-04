@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A daily five-letter word puzzle from Daily Steps of Faith.">
+  <title>Daily Word | Daily Steps of Faith</title>
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7f4ed;
+      --white: #fffdf9;
+      --green: #40564d;
+      --green-dark: #30433c;
+      --gold: #b99a62;
+      --text: #28332f;
+      --muted: #69736e;
+      --line: #ded9cf;
+      --absent: #787c7e;
+      --present: #c9b458;
+      --correct: #6aaa64;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px 12px 20px;
+      background: var(--cream);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.5;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .game {
+      width: min(100%, 500px);
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(14px, 4vw, 17px);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .date {
+      color: var(--green);
+      font-size: clamp(10px, 3.2vw, 13px);
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .instructions {
+      margin: 12px 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .board {
+      display: grid;
+      gap: 6px;
+      width: min(100%, 310px);
+      margin: 0 auto;
+    }
+
+    .board-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .tile {
+      display: grid;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 2px solid #d5d1c8;
+      background: var(--white);
+      color: var(--text);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tile.filled {
+      border-color: #9c9b94;
+    }
+
+    .tile.correct,
+    .key.correct {
+      border-color: var(--correct);
+      background: var(--correct);
+      color: white;
+    }
+
+    .tile.present,
+    .key.present {
+      border-color: var(--present);
+      background: var(--present);
+      color: white;
+    }
+
+    .tile.absent,
+    .key.absent {
+      border-color: var(--absent);
+      background: var(--absent);
+      color: white;
+    }
+
+    .message {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 8px 0;
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .keyboard {
+      display: grid;
+      gap: 8px;
+      margin: 4px auto 0;
+    }
+
+    .keyboard-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .keyboard-row:nth-child(2) {
+      padding: 0 5%;
+    }
+
+    .key {
+      min-width: 0;
+      height: 52px;
+      flex: 1;
+      padding: 0 4px;
+      border: 0;
+      border-radius: 5px;
+      background: #dcded9;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      touch-action: manipulation;
+    }
+
+    .key.wide {
+      flex: 1.5;
+      font-size: 11px;
+    }
+
+    .key:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+
+    .legend-mark.correct {
+      background: var(--correct);
+    }
+
+    .legend-mark.present {
+      background: var(--present);
+    }
+
+    .legend-mark.absent {
+      background: var(--absent);
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding-right: 10px;
+        padding-left: 10px;
+      }
+
+      .top-bar {
+        gap: 4px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .date {
+        font-size: 10px;
+      }
+
+      .key {
+        height: 42px;
+        font-size: 11px;
+      }
+
+      .keyboard-row {
+        gap: 3px;
+      }
+
+      .key.wide {
+        flex: 1.35;
+        padding: 0 2px;
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .board {
+        width: min(100%, 280px);
+        gap: 4px;
+      }
+
+      .board-row {
+        gap: 4px;
+      }
+
+      .message {
+        min-height: 38px;
+        padding: 3px 0;
+      }
+
+      .keyboard {
+        gap: 6px;
+        margin-top: 2px;
+      }
+
+      .key {
+        height: 44px;
+        font-size: 12px;
+      }
+
+      .key.wide {
+        font-size: 10px;
+      }
+
+      .legend {
+        gap: 9px;
+        margin-top: 12px;
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 480px) and (max-height: 720px) {
+      body {
+        padding: 10px 10px 12px;
+      }
+
+      .top-bar {
+        padding-bottom: 8px;
+      }
+
+      .instructions {
+        margin: 10px 0 12px;
+      }
+
+      .board {
+        width: min(100%, 270px);
+      }
+
+      .message {
+        min-height: 36px;
+      }
+
+      .keyboard {
+        gap: 5px;
+      }
+
+      .key {
+        height: 42px;
+      }
+
+      .legend {
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 480px) and (max-height: 600px) {
+      body {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      .top-bar {
+        padding-bottom: 6px;
+      }
+
+      .instructions {
+        margin: 8px 0 10px;
+        font-size: 12px;
+      }
+
+      .board {
+        width: min(100%, 230px);
+      }
+
+      .message {
+        min-height: 34px;
+      }
+
+      .key {
+        height: 38px;
+      }
+
+      .keyboard {
+        gap: 4px;
+      }
+
+      .legend {
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="game">
+    <div class="top-bar">
+      <a class="brand" href="../">Daily Steps of Faith</a>
+      <span class="date" id="puzzle-date"></span>
+    </div>
+    <p class="instructions">Guess the five-letter word in six tries.</p>
+
+    <div class="board" id="board" role="group" aria-label="Word puzzle board"></div>
+    <div class="message" id="message" role="status" aria-live="polite">Loading today's word…</div>
+    <div class="keyboard" id="keyboard" role="group" aria-label="On-screen keyboard"></div>
+    <div class="legend" aria-label="Letter color guide">
+      <span><i class="legend-mark correct"></i>Right place</span>
+      <span><i class="legend-mark present"></i>In the word</span>
+      <span><i class="legend-mark absent"></i>Not in the word</span>
+    </div>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+
+</html>
